@@ -59,16 +59,16 @@ export default function BannerModal() {
           <X className="w-5 h-5" />
         </button>
 
-        {banner.image_url && (
-          <div className="w-full max-h-80 overflow-hidden bg-zinc-100">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={banner.image_url}
-              alt={banner.title || "AHBV YBS Duyuru Afişi"}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        )}
+			{banner.image_url && (
+			<div className="w-full bg-zinc-100">
+			{/* eslint-disable-next-line @next/next/no-img-element */}
+			<img
+			src={banner.image_url}
+			alt={banner.title || "AHBV YBS Duyuru Afişi"}
+			className="block w-full h-auto max-h-[70dvh] object-contain"
+			/>
+		</div>
+		)}
 
         {(banner.title || banner.description || banner.link_url) && (
           <div className="p-6 space-y-3 text-center">
