@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { Plus, Trash2, Loader2, BookOpen, Check, X, FileText } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Plus, Trash2, Loader2, BookOpen, Check, X, FileText, Pencil } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { MagazineIssue } from "@/types/database";
 
@@ -10,41 +10,61 @@ const EMPTY: Omit<MagazineIssue, "id" | "created_at"> = {
   published_at: new Date().toISOString().slice(0, 10),
 };
 
+async function fetchMagazines() {
+  const supabase = createClient();
+  const { data } = await supabase.from("magazines").select("*").order("issue_number", { ascending: false });
+  return (data as MagazineIssue[]) || [];
+}
+
 export default function MagazineManager() {
   const [items, setItems] = useState<MagazineIssue[]>([]);
   const [loading, setLoading] = useState(true);
-  const [adding, setAdding] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState({ ...EMPTY });
   const [saving, setSaving] = useState(false);
   const [actionId, setActionId] = useState<string | null>(null);
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState("");
 
-  const fetchMagazines = useCallback(async () => {
-    setLoading(true);
-    const supabase = createClient();
-    const { data } = await supabase.from("magazines").select("*").order("issue_number", { ascending: false });
-    setItems((data as MagazineIssue[]) || []);
-    setLoading(false);
+  useEffect(() => {
+    let active = true;
+    fetchMagazines().then(issues => {
+      if (active) {
+        setItems(issues);
+        setLoading(false);
+      }
+    });
+    return () => { active = false; };
   }, []);
 
-  useEffect(() => { fetchMagazines(); }, [fetchMagazines]);
-
-  function autoSlug(title: string, num: number) {
-    return `sayi${num}`;
+  function openForm(issue?: MagazineIssue) {
+    setEditingId(issue?.id ?? null);
+    setForm(issue ? { ...issue, cover_url: issue.cover_url ?? "" } : { ...EMPTY });
+    setError("");
+    setSaved("");
+    setFormOpen(true);
+    if (issue) requestAnimationFrame(() => document.getElementById("magazine-form-heading")?.focus());
   }
 
-  async function handleAdd(e: React.FormEvent) {
+  async function handleSave(e: React.FormEvent) {
     e.preventDefault();
-    setSaving(true); setError(""); setSaved(false);
+    setSaving(true); setError(""); setSaved("");
     const supabase = createClient();
-    const slug = form.slug || autoSlug(form.title, form.issue_number);
-    const { error: err } = await supabase.from("magazines").insert({
-      issue_number: form.issue_number, title: form.title, slug,
+    const fields = {
+      issue_number: form.issue_number, title: form.title, slug: form.slug,
       pdf_url: form.pdf_url, cover_url: form.cover_url, published_at: form.published_at,
-    });
+    };
+    const magazines = supabase.from("magazines");
+    const { error: err } = editingId
+      ? await magazines.update(fields).eq("id", editingId).select("id").single()
+      : await magazines.insert(fields);
     if (err) setError(err.message);
-    else { setSaved(true); setAdding(false); setForm({ ...EMPTY }); fetchMagazines(); }
+    else {
+      setSaved(editingId ? "Dergi sayısı güncellendi." : "Dergi sayısı eklendi.");
+      setFormOpen(false);
+      setItems(await fetchMagazines());
+    }
     setSaving(false);
   }
 
@@ -66,27 +86,28 @@ export default function MagazineManager() {
             Dergi Sayıları
           </h2>
           <p className="text-sm text-zinc-500 mt-1">
-            Dergi sayılarını ekleyin. PDF, Google Drive, Supabase Storage veya doğrudan link olabilir.
+            Dergi sayılarını ekleyin veya düzenleyin. Heyzine, Google Drive ve doğrudan PDF bağlantıları desteklenir.
             <br/>
-            <span className="text-zinc-400">Drive dosyasının erişimi bağlantıya sahip herkese açık olmalı. PDF yeni sekmede sitemizde görüntülenir.</span>
+            <span className="text-zinc-400">Drive dosyası bağlantıya sahip herkese açık olmalı.</span>
           </p>
         </div>
-        <button type="button" onClick={() => { setAdding(true); setError(""); setSaved(false); }}
+        <button type="button" onClick={() => openForm()} disabled={saving}
           className="px-4 py-2 rounded-xl bg-red-700 text-white text-sm font-semibold hover:bg-red-800 inline-flex items-center gap-2 cursor-pointer">
           <Plus className="w-4 h-4" />Sayı Ekle
         </button>
       </div>
 
-      {/* Yeni Sayı Formu */}
-      {adding && (
-        <form onSubmit={handleAdd} className="bg-white border border-red-200 rounded-2xl p-6 space-y-4 shadow-sm">
-          <h3 className="font-bold text-zinc-900">Yeni Dergi Sayısı</h3>
+      {saved && <p role="status" className="text-xs text-green-700 bg-green-50 border border-green-200 rounded-xl p-3">{saved}</p>}
+
+      {formOpen && (
+        <form onSubmit={handleSave} className="bg-white border border-red-200 rounded-2xl p-6 space-y-4 shadow-sm">
+          <h3 id="magazine-form-heading" tabIndex={-1} className="font-bold text-zinc-900">{editingId ? "Dergi Sayısını Düzenle" : "Yeni Dergi Sayısı"}</h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-semibold text-zinc-700 mb-1">Sayı Numarası *</label>
               <input type="number" required min={1} value={form.issue_number}
-                onChange={e => setForm(p => ({ ...p, issue_number: Number(e.target.value), slug: `sayi${e.target.value}` }))}
+                onChange={e => setForm(p => ({ ...p, issue_number: Number(e.target.value), slug: editingId ? p.slug : `sayi${e.target.value}` }))}
                 className="w-full px-3.5 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-red-600" />
             </div>
             <div className="sm:col-span-2">
@@ -103,7 +124,7 @@ export default function MagazineManager() {
               <input type="text" required value={form.slug}
                 onChange={e => setForm(p => ({ ...p, slug: e.target.value }))}
                 placeholder="sayi1" className="w-full px-3.5 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-red-600" />
-              <p className="text-[11px] text-zinc-400 mt-1">Bu sayının PDF bağlantısı yeni sekmede site içinde açılır.</p>
+              <p className="text-[11px] text-zinc-400 mt-1">Bu değer sayının doğrudan bağlantısında kullanılır.</p>
             </div>
             <div>
               <label className="block text-xs font-semibold text-zinc-700 mb-1">Yayın Tarihi *</label>
@@ -114,10 +135,10 @@ export default function MagazineManager() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-zinc-700 mb-1">PDF URL *</label>
+            <label className="block text-xs font-semibold text-zinc-700 mb-1">Heyzine veya PDF Bağlantısı *</label>
             <input type="url" required value={form.pdf_url}
               onChange={e => setForm(p => ({ ...p, pdf_url: e.target.value }))}
-              placeholder="https://... (Supabase Storage, Google Drive veya doğrudan link)"
+              placeholder="https://heyzine.com/flip-book/…"
               className="w-full px-3.5 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-red-600" />
           </div>
 
@@ -128,15 +149,14 @@ export default function MagazineManager() {
               placeholder="https://..." className="w-full px-3.5 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-red-600" />
           </div>
 
-          {error && <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3">{error}</p>}
-          {saved && <p className="text-xs text-green-700 bg-green-50 border border-green-200 rounded-xl p-3">✓ Dergi sayısı eklendi.</p>}
+          {error && <p role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3">{error}</p>}
 
           <div className="flex gap-2">
             <button type="submit" disabled={saving}
               className="px-5 py-2.5 rounded-xl bg-red-700 text-white text-sm font-semibold hover:bg-red-800 disabled:opacity-60 inline-flex items-center gap-2 cursor-pointer">
               {saving ? <><Loader2 className="w-4 h-4 animate-spin" />Kaydediliyor...</> : <><Check className="w-4 h-4" />Kaydet</>}
             </button>
-            <button type="button" onClick={() => setAdding(false)}
+            <button type="button" onClick={() => setFormOpen(false)} disabled={saving}
               className="px-5 py-2.5 rounded-xl bg-zinc-100 text-zinc-700 text-sm font-semibold hover:bg-zinc-200 inline-flex items-center gap-2 cursor-pointer">
               <X className="w-4 h-4" />İptal
             </button>
@@ -166,11 +186,16 @@ export default function MagazineManager() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
+                <button type="button" onClick={() => openForm(issue)} disabled={saving || actionId === issue.id}
+                  className="p-2 rounded-lg text-zinc-500 hover:text-red-700 hover:bg-red-50 cursor-pointer"
+                  title="Düzenle" aria-label={`${issue.title} sayısını düzenle`}>
+                  <Pencil className="w-4 h-4" />
+                </button>
                 <a href={`/dergi/${issue.slug}.pdf`} target="_blank" rel="noopener noreferrer"
                   className="p-2 rounded-lg text-zinc-500 hover:text-red-700 hover:bg-red-50 cursor-pointer" title="PDF'i Aç">
                   <FileText className="w-4 h-4" />
                 </a>
-                <button type="button" onClick={() => deleteIssue(issue.id)} disabled={actionId === issue.id}
+                <button type="button" onClick={() => deleteIssue(issue.id)} disabled={actionId === issue.id || (formOpen && editingId === issue.id)}
                   className="p-2 rounded-lg text-zinc-500 hover:text-red-700 hover:bg-red-50 cursor-pointer">
                   {actionId === issue.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                 </button>
