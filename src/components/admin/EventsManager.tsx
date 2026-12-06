@@ -7,7 +7,7 @@ import { EventItem } from "@/types/database";
 
 const EMPTY: Omit<EventItem, "id" | "created_at"> = {
   title: "", description: "", event_date: new Date().toISOString().slice(0, 16),
-  location: "AHBV İİBF", image_url: "", registration_url: "", is_upcoming: true,
+  location: "HBV İİBF", image_url: "", registration_url: "", is_upcoming: true,
 };
 
 export default function EventsManager() {

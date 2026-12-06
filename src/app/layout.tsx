@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AHBV YBS Topluluğu | Yönetim Bilişim Sistemleri",
+  title: "HBV YBS Topluluğu | Yönetim Bilişim Sistemleri",
   description:
-    "AHBV Üniversitesi Yönetim Bilişim Sistemleri Topluluğu resmi web platformu.",
+    "HBV Üniversitesi Yönetim Bilişim Sistemleri Topluluğu resmi web platformu.",
 };
 
 export default function RootLayout({

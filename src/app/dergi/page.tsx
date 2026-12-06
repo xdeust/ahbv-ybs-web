@@ -11,7 +11,7 @@ export default async function DergiPage() {
     <div>
       <PageHeader
         badge="Yayınlar"
-        title="AHBV YBS Dergi"
+        title="HBV YBS Dergi"
         description="Topluluğumuz tarafından hazırlanan dergi sayılarına tıklayarak doğrudan PDF formatında okuyabilirsiniz."
       />
 

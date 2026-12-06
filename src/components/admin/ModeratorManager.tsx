@@ -22,6 +22,7 @@ export default function ModeratorManager() {
     can_manage_magazine: false,
     can_manage_team: false,
     can_manage_settings: false,
+    can_manage_feedback: false,
   });
   const [creating, setCreating] = useState(false);
 
@@ -73,6 +74,7 @@ export default function ModeratorManager() {
         can_manage_magazine: false,
         can_manage_team: false,
         can_manage_settings: false,
+        can_manage_feedback: false,
       });
       await fetchModerators();
     } catch (err) {
@@ -103,6 +105,7 @@ export default function ModeratorManager() {
           can_manage_magazine: updated.can_manage_magazine,
           can_manage_team: updated.can_manage_team,
           can_manage_settings: updated.can_manage_settings,
+          can_manage_feedback: updated.can_manage_feedback,
         }),
       });
       const data = await res.json();
@@ -186,7 +189,7 @@ export default function ModeratorManager() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="ayse@ahbvybs.org"
+              placeholder="ayse@hbvybs.org"
               className="w-full px-3.5 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-red-600"
             />
           </div>

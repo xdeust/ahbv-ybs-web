@@ -62,6 +62,7 @@ export async function POST(request: Request) {
     can_manage_magazine = false,
     can_manage_team = false,
     can_manage_settings = false,
+    can_manage_feedback = false,
   } = body;
 
   if (!email || !password || !full_name) {
@@ -103,6 +104,7 @@ export async function POST(request: Request) {
       can_manage_magazine,
       can_manage_team,
       can_manage_settings,
+      can_manage_feedback,
     })
     .select()
     .single();
@@ -136,6 +138,7 @@ export async function PATCH(request: Request) {
     can_manage_magazine: Boolean(permissions.can_manage_magazine),
     can_manage_team: Boolean(permissions.can_manage_team),
     can_manage_settings: Boolean(permissions.can_manage_settings),
+    can_manage_feedback: Boolean(permissions.can_manage_feedback),
   };
 
   const adminSupabase = createAdminSupabase();

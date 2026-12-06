@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Plus, Pencil, Trash2, Loader2, Users, Check, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { TeamMember } from "@/types/database";
+import CommitteesManager from "@/components/admin/CommitteesManager";
 
 const EMPTY: Omit<TeamMember, "id" | "created_at"> = {
   full_name: "", role: "", committee: "Yönetim Kurulu", photo_url: "", linkedin_url: "", sort_order: 0,
@@ -182,6 +183,9 @@ export default function TeamManager() {
           ))}
         </div>
       )}
+
+      <hr className="border-zinc-200 my-8" />
+      <CommitteesManager />
     </div>
   );
 }

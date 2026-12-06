@@ -1,11 +1,11 @@
 import PageHeader from "@/components/PageHeader";
+import FeedbackForm from "@/components/FeedbackForm";
 import { getSiteSettings } from "@/lib/queries";
 import { Mail, MapPin, ExternalLink } from "lucide-react";
 import {
   InstagramIcon,
   LinkedInIcon,
   WhatsAppIcon,
-  YouTubeIcon,
 } from "@/components/SocialIcons";
 
 export const dynamic = "force-dynamic";
@@ -84,15 +84,6 @@ export default async function IletisimPage() {
                 >
                   <LinkedInIcon className="w-5 h-5" />
                 </a>
-                <a
-                  href={settings.youtube_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="YouTube"
-                  className="w-10 h-10 rounded-xl border border-zinc-200 text-zinc-700 hover:border-red-600 hover:text-red-700 flex items-center justify-center transition-colors"
-                >
-                  <YouTubeIcon className="w-5 h-5" />
-                </a>
               </div>
             </div>
           </div>
@@ -105,7 +96,7 @@ export default async function IletisimPage() {
               </span>
               <h2 className="text-2xl font-bold">Aramıza Katılmak İster Misin?</h2>
               <p className="text-sm text-red-100 leading-relaxed">
-                Komitelerimizde aktif rol almak, etkinliklerimizde görev üstlenmek ve AHBV YBS ailesinin bir parçası olmak için başvuru bağlantımıza tıklayabilirsin.
+                Komitelerimizde aktif rol almak, etkinliklerimizde görev üstlenmek ve HBV YBS ailesinin bir parçası olmak için başvuru bağlantımıza tıklayabilirsin.
               </p>
             </div>
 
@@ -122,6 +113,9 @@ export default async function IletisimPage() {
             </div>
           </div>
         </div>
+
+        {/* İstek & Şikayet Kutusu */}
+        <FeedbackForm />
       </div>
     </div>
   );

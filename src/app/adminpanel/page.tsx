@@ -14,6 +14,7 @@ import {
   Settings,
   ExternalLink,
   Loader2,
+  Inbox,
 } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { AdminProfile, PermissionKey } from "@/types/database";
@@ -25,6 +26,7 @@ import EventsManager from "@/components/admin/EventsManager";
 import MagazineManager from "@/components/admin/MagazineManager";
 import TeamManager from "@/components/admin/TeamManager";
 import SettingsManager from "@/components/admin/SettingsManager";
+import FeedbackManager from "@/components/admin/FeedbackManager";
 
 type TabId =
   | "banner"
@@ -33,6 +35,7 @@ type TabId =
   | "events"
   | "magazine"
   | "team"
+  | "feedback"
   | "settings"
   | "moderators";
 
@@ -51,6 +54,7 @@ const ADMIN_TABS: TabDef[] = [
   { id: "events", label: "Faaliyetlerimiz", perm: "can_manage_events", icon: Calendar },
   { id: "magazine", label: "Dergi Sayıları", perm: "can_manage_magazine", icon: BookOpen },
   { id: "team", label: "Biz Kimiz & Ekip", perm: "can_manage_team", icon: Users },
+  { id: "feedback", label: "İstek & Şikayetler", perm: "can_manage_feedback", icon: Inbox },
   { id: "settings", label: "Genel Ayarlar", perm: "can_manage_settings", icon: Settings },
   { id: "moderators", label: "Moderatörler & Yetkiler", superOnly: true, icon: ShieldCheck },
 ];
@@ -176,7 +180,7 @@ export default function AdminPanelPage() {
               YBS
             </div>
             <h1 className="text-2xl font-bold text-zinc-900">
-              AHBV YBS Yönetim Paneli
+              HBV YBS Yönetim Paneli
             </h1>
             <p className="text-sm text-zinc-500">
               Yönetici veya moderatör hesabınızla giriş yapın
@@ -199,7 +203,7 @@ export default function AdminPanelPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="yonetici@ahbvybs.org"
+                placeholder="yonetici@hbvybs.org"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-red-600"
               />
             </div>
@@ -255,7 +259,7 @@ export default function AdminPanelPage() {
               YBS
             </div>
             <div>
-              <p className="font-bold text-zinc-900 text-sm">AHBV YBS Panel</p>
+              <p className="font-bold text-zinc-900 text-sm">HBV YBS Panel</p>
               <p className="text-xs text-zinc-500">
                 {profile.is_super_admin ? "Ana Yönetici" : "Moderatör"}
               </p>
@@ -336,6 +340,8 @@ export default function AdminPanelPage() {
           <MagazineManager />
         ) : activeTab === "team" ? (
           <TeamManager />
+        ) : activeTab === "feedback" ? (
+          <FeedbackManager />
         ) : activeTab === "settings" ? (
           <SettingsManager />
         ) : (

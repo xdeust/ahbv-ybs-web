@@ -25,14 +25,17 @@ export default function Header() {
         <Link
           href="/"
           className="flex items-center gap-3 group focus:outline-none"
-          aria-label="AHBV YBS Anasayfa"
+          aria-label="HBV YBS Anasayfa"
         >
-          <div className="w-10 h-10 rounded-xl bg-red-700 text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-red-800 transition-colors">
-            YBS
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="HBV YBS Topluluğu Logosu"
+            className="w-11 h-11 rounded-full object-contain bg-white shrink-0"
+          />
           <div className="flex flex-col leading-tight">
             <span className="font-bold text-lg tracking-tight text-zinc-900 group-hover:text-red-700 transition-colors">
-              AHBV YBS
+              HBV YBS
             </span>
             <span className="text-[11px] font-medium text-zinc-500">
               Yönetim Bilişim Sistemleri

@@ -14,7 +14,7 @@ export default async function MezunlarPage() {
       <PageHeader
         badge="Mezun Ağı"
         title="Mezun olup sektöre atılan YBS öğrencilerimiz"
-        description="AHBV Yönetim Bilişim Sistemleri mezunu profesyonellerimiz ve kariyer yolculukları."
+        description="HBV Yönetim Bilişim Sistemleri mezunu profesyonellerimiz ve kariyer yolculukları."
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-8">

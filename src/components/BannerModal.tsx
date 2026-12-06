@@ -15,7 +15,7 @@ export default function BannerModal() {
     if (pathname?.startsWith("/adminpanel")) return;
     if (!isSupabaseConfigured()) return;
 
-    const dismissed = sessionStorage.getItem("ahbv_banner_dismissed");
+    const dismissed = sessionStorage.getItem("hbv_banner_dismissed");
     if (dismissed === "1") return;
 
     const supabase = createClient();
@@ -34,7 +34,7 @@ export default function BannerModal() {
 
   function handleClose() {
     setVisible(false);
-    sessionStorage.setItem("ahbv_banner_dismissed", "1");
+    sessionStorage.setItem("hbv_banner_dismissed", "1");
   }
 
   if (!visible || !banner || pathname?.startsWith("/adminpanel")) {
@@ -64,7 +64,7 @@ export default function BannerModal() {
 			{/* eslint-disable-next-line @next/next/no-img-element */}
 			<img
 			src={banner.image_url}
-			alt={banner.title || "AHBV YBS Duyuru Afişi"}
+			alt={banner.title || "HBV YBS Duyuru Afişi"}
 			className="block w-full h-auto max-h-[70dvh] object-contain"
 			/>
 		</div>

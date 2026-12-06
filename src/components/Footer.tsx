@@ -7,7 +7,6 @@ import {
   InstagramIcon,
   LinkedInIcon,
   WhatsAppIcon,
-  YouTubeIcon,
 } from "./SocialIcons";
 
 const QUICK_LINKS = [
@@ -66,15 +65,6 @@ export default function Footer() {
                 className="text-zinc-400 hover:text-red-500 transition-colors"
               >
                 <WhatsAppIcon className="w-5 h-5" />
-              </a>
-              <a
-                href={DEFAULT_SITE_SETTINGS.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="text-zinc-400 hover:text-red-500 transition-colors"
-              >
-                <YouTubeIcon className="w-5 h-5" />
               </a>
             </div>
           </div>

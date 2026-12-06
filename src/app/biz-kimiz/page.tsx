@@ -23,7 +23,7 @@ export default async function BizKimizPage() {
       <PageHeader
         badge="Topluluğumuz"
         title="Biz Kimiz?"
-        description="AHBV Üniversitesi Yönetim Bilişim Sistemleri Topluluğu olarak vizyonumuz, misyonumuz ve ekibimiz."
+        description="HBV Üniversitesi Yönetim Bilişim Sistemleri Topluluğu olarak vizyonumuz, misyonumuz ve ekibimiz."
       />
 
       {/* Hikaye, Vizyon, Misyon */}
