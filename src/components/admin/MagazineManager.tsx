@@ -66,9 +66,9 @@ export default function MagazineManager() {
             Dergi Sayıları
           </h2>
           <p className="text-sm text-zinc-500 mt-1">
-            Dergi sayılarını ekleyin. PDF, Supabase Storage veya doğrudan link olabilir.
+            Dergi sayılarını ekleyin. PDF, Google Drive, Supabase Storage veya doğrudan link olabilir.
             <br/>
-            <span className="text-zinc-400">Not: Ziyaretçiler <code className="text-xs">/dergi/sayi1.pdf</code> gibi adreslere gittiğinde PDF URL&apos;sine yönlendirilir.</span>
+            <span className="text-zinc-400">Drive dosyasının erişimi bağlantıya sahip herkese açık olmalı. PDF yeni sekmede sitemizde görüntülenir.</span>
           </p>
         </div>
         <button type="button" onClick={() => { setAdding(true); setError(""); setSaved(false); }}
@@ -103,7 +103,7 @@ export default function MagazineManager() {
               <input type="text" required value={form.slug}
                 onChange={e => setForm(p => ({ ...p, slug: e.target.value }))}
                 placeholder="sayi1" className="w-full px-3.5 py-2 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-red-600" />
-              <p className="text-[11px] text-zinc-400 mt-1">Ziyaretçiler <code>/dergi/{form.slug || "sayi1"}.pdf</code> adresine gidince bu PDFe yönlenir</p>
+              <p className="text-[11px] text-zinc-400 mt-1">Bu sayının PDF bağlantısı yeni sekmede site içinde açılır.</p>
             </div>
             <div>
               <label className="block text-xs font-semibold text-zinc-700 mb-1">Yayın Tarihi *</label>
@@ -166,7 +166,7 @@ export default function MagazineManager() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <a href={issue.pdf_url} target="_blank" rel="noopener noreferrer"
+                <a href={`/dergi/${issue.slug}.pdf`} target="_blank" rel="noopener noreferrer"
                   className="p-2 rounded-lg text-zinc-500 hover:text-red-700 hover:bg-red-50 cursor-pointer" title="PDF'i Aç">
                   <FileText className="w-4 h-4" />
                 </a>
