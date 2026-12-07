@@ -18,7 +18,7 @@ export const DEFAULT_SITE_SETTINGS = {
   fullTitle: "HBV Üniversitesi Yönetim Bilişim Sistemleri Topluluğu",
   tagline: "HBV YBS Olarak Yönetim Bilişim Sistemleri Öğrencilerini Sektöre Hazırlıyoruz",
   address: "HBV Üniversitesi İİBF Fakültesi, Ankara",
-  email: "hacibayramybs@gmail.com",
+  email: "hbv.ybst@gmail.com",
   joinLink: "https://docs.google.com/forms/d/e/1FAIpQLSfJCumHifGX-lL1m51H9q8A9OpTKMf6LrQVaQQn90iiin6upw/viewform",
   instagramUrl: "https://instagram.com/",
   linkedinUrl: "https://www.linkedin.com/company/ankara-hac%C4%B1-bayram-veli-%C3%BCniversitesi-y%C3%B6netim-bili%C5%9Fim-sistemleri-toplulu%C4%9Fu/home/",

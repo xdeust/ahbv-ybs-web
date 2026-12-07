@@ -25,7 +25,7 @@ create table if not exists public.site_settings (
   id int primary key default 1 check (id = 1),
   tagline text not null default 'HBV YBS Olarak Yönetim Bilişim Sistemleri Öğrencilerini Sektöre Hazırlıyoruz',
   address text not null default 'HBV Üniversitesi İİBF Fakültesi, Ankara',
-  email text not null default 'hacibayramybs@gmail.com',
+  email text not null default 'hbv.ybst@gmail.com',
   join_link text not null default 'https://docs.google.com/forms/d/e/1FAIpQLSfJCumHifGX-lL1m51H9q8A9OpTKMf6LrQVaQQn90iiin6upw/viewform',
   instagram_url text not null default 'https://instagram.com/',
   linkedin_url text not null default 'https://www.linkedin.com/company/ankara-hac%C4%B1-bayram-veli-%C3%BCniversitesi-y%C3%B6netim-bili%C5%9Fim-sistemleri-toplulu%C4%9Fu/home/',

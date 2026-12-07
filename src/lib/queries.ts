@@ -20,7 +20,16 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       .eq("id", 1)
       .single();
 
-    if (data) return data as SiteSettings;
+    if (data) {
+      const settings = data as SiteSettings;
+      const email = settings.email?.trim();
+      return {
+        ...settings,
+        email: !email || email.toLowerCase() === "hacibayramybs@gmail.com"
+          ? DEFAULT_SITE_SETTINGS.email
+          : email,
+      };
+    }
   } catch {
     // Varsayılan ayarlara düş
   }
@@ -29,7 +38,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     id: 1,
     tagline: DEFAULT_SITE_SETTINGS.tagline,
     address: DEFAULT_SITE_SETTINGS.address,
-    email: "hacibayramybs@gmail.com",
+    email: DEFAULT_SITE_SETTINGS.email,
     join_link: "https://docs.google.com/forms/d/e/1FAIpQLSfJCumHifGX-lL1m51H9q8A9OpTKMf6LrQVaQQn90iiin6upw/viewform",
     instagram_url: DEFAULT_SITE_SETTINGS.instagramUrl,
     linkedin_url: "https://www.linkedin.com/company/ankara-hac%C4%B1-bayram-veli-%C3%BCniversitesi-y%C3%B6netim-bili%C5%9Fim-sistemleri-toplulu%C4%9Fu/home/",
