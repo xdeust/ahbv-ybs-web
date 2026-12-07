@@ -36,3 +36,45 @@ body {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+.home-playground,
+.home-playground > section {
+  transition: background-color 1.2s ease;
+}
+
+.home-playground-hero::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(145deg, #fdf1ff 8%, #e2e6ff 58%, #fff0d6);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.home-playground:has([data-easter-egg="true"]),
+.home-playground:has([data-easter-egg="true"]) > section:not(.home-playground-hero) {
+  background-color: #f5f0ff;
+}
+
+.home-playground:has([data-easter-egg="true"]) .home-playground-hero::before {
+  opacity: 1;
+}
+
+.home-playground ::highlight(laptop-fallen) {
+  color: rgb(89 36 119 / 25%);
+}
+
+.home-playground .hero-fallen-source {
+  opacity: 0.25;
+  transition: opacity 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-playground,
+  .home-playground > section,
+  .home-playground-hero::before,
+  .home-playground .hero-fallen-source {
+    transition: none;
+  }
+}

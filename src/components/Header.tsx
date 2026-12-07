@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, BookOpen, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/site-config";
 
 export default function Header() {
@@ -67,6 +67,27 @@ export default function Header() {
                 item.href === "/"
                   ? pathname === "/"
                   : pathname?.startsWith(item.href);
+
+              if (item.href === "/dergi") {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className="group my-1 flex items-center gap-3 rounded-xl bg-linear-to-br from-red-700 via-red-800 to-rose-950 p-3 text-white shadow-md shadow-red-900/25 transition-shadow hover:shadow-lg hover:shadow-red-900/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-amber-200 text-red-950">
+                      <BookOpen className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-extrabold leading-tight">{item.label}</span>
+                      <span className="block text-xs font-medium text-amber-100">Sayıları oku</span>
+                    </span>
+                    <ArrowRight className="size-4 shrink-0 text-amber-200 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                  </Link>
+                );
+              }
 
               return (
                 <Link

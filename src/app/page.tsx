@@ -75,9 +75,9 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="flex flex-col">
-      {/* Hero Alanı (#1 Particle, #2 Spotlight, #8 Parallax) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-red-50/60 via-white to-white border-b border-zinc-100">
+    <div className="home-playground flex flex-col">
+      {/* Hero Alanı */}
+      <section className="home-playground-hero relative touch-pan-y touch-pinch-zoom overflow-hidden bg-gradient-to-b from-red-50/60 via-white to-white border-b border-zinc-100">
         <HeroBackground />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
@@ -94,7 +94,7 @@ export default async function HomePage() {
                 Topluluğu
               </h1>
 
-              <p className="mt-5 text-base sm:text-lg text-zinc-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              <p data-laptop-tagline className="mt-5 text-base sm:text-lg text-zinc-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                 {settings.tagline}
               </p>
 
