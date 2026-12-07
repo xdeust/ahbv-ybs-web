@@ -80,7 +80,7 @@ export default async function HomePage() {
       <section className="home-playground-hero relative touch-pan-y touch-pinch-zoom overflow-hidden bg-gradient-to-b from-red-50/60 via-white to-white border-b border-zinc-100">
         <HeroBackground />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div className="relative z-10 max-w-6xl mx-auto mb-48 px-4 pt-16 sm:px-6 sm:pt-24 lg:mb-0 lg:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Sol Sütun */}
             <div className="lg:col-span-7 text-center lg:text-left">
